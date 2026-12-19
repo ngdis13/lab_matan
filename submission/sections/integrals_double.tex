@@ -1,0 +1,78 @@
+\section{Численное вычисление двойных интегралов}
+В варианте 3 стороны прямоугольника и катеты треугольника равны
+$a=2$ и $b=3$. Обе области показаны на рис.~\ref{fig:double-domains}.
+\labfigure{0.66}{double_domains}{Области интегрирования для варианта 3}{double-domains}
+
+\subsection{Интеграл по прямоугольнику}
+Интегрируем сначала по $y$ при фиксированном $x$:
+\begin{align*}
+I_1&=\int_0^2\int_0^3(x^2+xy+y^2)\,dy\,dx\\
+   &=\int_0^2\left[x^2y+\frac{xy^2}{2}+\frac{y^3}{3}\right]_0^3 dx
+     =\int_0^2\left(3x^2+\tfrac92 x+9\right)dx\\
+   &=\left[x^3+\tfrac94x^2+9x\right]_0^2=8+9+18=35.
+\end{align*}
+
+\subsection{Интеграл по треугольнику}
+Из $x/2+y/3\leq1$ получаем $0\leq x\leq2$, $0\leq y\leq3(1-x/2)$.
+Обозначим верхнюю границу по $y$ через $b(x)=3(1-x/2)$. Тогда
+\begin{align*}
+I_2 &= \int_0^2\int_0^{b(x)}(x+y)\,dy\,dx
+ =\int_0^2\left(xb(x)+\tfrac12 b(x)^2\right)dx\\
+ &=\int_0^2\left(\tfrac92-\tfrac32x-\tfrac38x^2\right)dx
+ =\left[\tfrac92x-\tfrac34x^2-\tfrac18x^3\right]_0^2=5.
+\end{align*}
+Для квадратуры используем $x=2\xi$, $y=3(1-\xi)\eta$ при
+$0\leq\xi,\eta\leq1$. При $\xi=1$ сторона квадрата переходит в вершину.
+Якобиан на квадрате неотрицателен:
+\[
+J=\det\begin{pmatrix}2&0\\-3\eta&3(1-\xi)\end{pmatrix}=6(1-\xi),\qquad
+I_2=\int_0^1\int_0^1\bigl(2\xi+3(1-\xi)\eta\bigr)6(1-\xi)\,d\eta\,d\xi.
+\]
+
+\subsection{Сеточные расчёты}
+На каждой сетке метод средних прямоугольников берёт значения в центрах
+ячеек, а метод трапеций --- в узлах. Вес углового узла в двойной сумме
+равен $1/4$, вес остальных граничных узлов --- $1/2$, внутренних --- $1$.
+В коде используем \verb|midpoint(f, bounds, n)| и
+\verb|trapezoid_2d(f, bounds, n)|. Для $I_1$ шаги равны $2/n$ и $3/n$,
+для $I_2$ после замены оба шага равны $1/n$.
+
+В таблицах \ref{tab:rectangle} и \ref{tab:triangle} значения интегралов
+округлены до 8 знаков после точки, ошибки --- до 4 значащих цифр.
+Относительная ошибка дана долей единицы. Расхождения посчитаны до округления.
+
+\begin{table}[H]\centering\small
+\caption{Прямоугольник, $I_1=35$ и $h=3/n$}\label{tab:rectangle}
+\begin{tabular}{rr rrr rrr}
+\toprule
+ & & \multicolumn{3}{c}{Средние прямоугольники} & \multicolumn{3}{c}{Трапеции}\\
+$n$ & $h$ & $I_n$ & $\Delta_n$ & $\delta_n$ & $I_n$ & $\Delta_n$ & $\delta_n$\\
+\midrule
+\tablerows{rectangle}
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Треугольник, $I_2=5$ и $h=1/n$}\label{tab:triangle}
+\begin{tabular}{rr rrr rrr}
+\toprule
+ & & \multicolumn{3}{c}{Средние прямоугольники} & \multicolumn{3}{c}{Трапеции}\\
+$n$ & $h$ & $I_n$ & $\Delta_n$ & $\delta_n$ & $I_n$ & $\Delta_n$ & $\delta_n$\\
+\midrule
+\tablerows{triangle}
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\linewidth]{rectangle_error}
+\includegraphics[width=0.46\linewidth]{triangle_error}
+\caption{Абсолютная ошибка для прямоугольника (слева) и треугольника (справа)}
+\label{fig:double-error}
+\end{figure}
+
+На рис.~\ref{fig:double-error} обе кривые в каждом случае параллельны
+$Ch^2$. При удвоении $n$ ошибка уменьшается в четыре раза.
+Для $I_1$ средние прямоугольники занижают ответ, трапеции завышают его.
+У $I_2$ знаки обратные. После интегрирования преобразованной функции по $\eta$
+остаётся $9-6\xi-3\xi^2$, то есть вогнутая квадратичная функция.
+Обе квадратуры точны по $\eta$, поскольку зависимость от неё линейная.

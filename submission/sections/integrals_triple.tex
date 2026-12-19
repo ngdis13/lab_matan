@@ -1,0 +1,119 @@
+\section{Тройные интегралы и замена координат}
+Во всех трёх задачах используем формулу средних прямоугольников
+\verb|midpoint(g, bounds, n)| при $n=8,16,32,64$. Для проверки объёма
+границы оставляем теми же, а вместо $g$ передаём модуль якобиана.
+На графиках $h=1/n$. В таблицах приближения округлены до 8 знаков
+после точки, ошибки --- до 4 значащих цифр, шаги --- до 6.
+
+\subsection{Поворот декартовых координат}
+Для $a=2$, $b=3$, $c=1$, $\alpha=\pi/3$ исходная область задана
+условиями
+\[
+0\leq x\cos\alpha+y\sin\alpha\leq2,\quad
+0\leq -x\sin\alpha+y\cos\alpha\leq3,\quad 0\leq z\leq1.
+\]
+Левые выражения удобно взять за $u,v,w$ соответственно. Тогда новые
+пределы независимы, что видно на рис.~\ref{fig:rotation-domain}.
+Обратная замена и её якобиан:
+\[
+x=u\cos\alpha-v\sin\alpha,\quad y=u\sin\alpha+v\cos\alpha,\quad z=w,\qquad
+J=\det\begin{pmatrix}
+\cos\alpha&-\sin\alpha&0\\
+\sin\alpha&\cos\alpha&0\\
+0&0&1
+\end{pmatrix}=1.
+\]
+Смешанные члены при сложении $x^2+y^2$ сокращаются. Получаем
+\begin{align*}
+I_{\mathrm{п}}&=\int_0^2\int_0^3\int_0^1(u^2+v^2+w^2)\,dw\,dv\,du\\
+ &=\int_0^2\int_0^3(u^2+v^2+\tfrac13)\,dv\,du
+ =\int_0^2(3u^2+10)\,du=8+20=28.
+\end{align*}
+Проверка объёма: $\iiint_{\Omega_{\mathrm{п}}}1\,dV
+=\int_0^2\int_0^3\int_0^1 1\,dw\,dv\,du=2\cdot3\cdot1=6$.
+\resulttable{rotation}{Поворот осей. Точные значения $I=28$ и $V=6$}
+\begin{figure}[H]\centering
+\includegraphics[width=0.57\linewidth]{rotation_domain}
+\includegraphics[width=0.39\linewidth]{rotation_error}
+\caption{Параллелепипед до и после поворота осей и ошибка интеграла}
+\label{fig:rotation-domain}
+\end{figure}
+По табл.~\ref{tab:rotation} и рис.~\ref{fig:rotation-domain} ошибка интеграла
+сокращается в четыре раза при удвоении $n$. Объём совпадает с точным,
+поскольку квадратура интегрирует константу точно.
+
+\clearpage
+\subsection{Цилиндрические координаты}
+Область $x^2+y^2\leq1$, $y\geq0$, $0\leq z\leq3$ --- полуцилиндр
+(рис.~\ref{fig:cylinder-domain}). Замена $x=r\cos\theta$,
+$y=r\sin\theta$ сразу даёт $x^2+y^2=r^2$. Имеем $0\leq r\leq1$,
+$0\leq\theta\leq\pi$ из условия $y\geq0$ и $0\leq z\leq3$.
+\[
+J=\det\begin{pmatrix}
+\cos\theta&-r\sin\theta&0\\
+\sin\theta&r\cos\theta&0\\
+0&0&1
+\end{pmatrix}=r(\cos^2\theta+\sin^2\theta)=r.
+\]
+\begin{align*}
+I_{\mathrm{ц}}&=\iiint_{\Omega_{\mathrm{ц}}}(1+x^2+y^2+z)\,dV
+ =\int_0^1\int_0^\pi\int_0^3(1+r^2+z)r\,dz\,d\theta\,dr\\
+ &=\pi\int_0^1(\tfrac{15}{2}r+3r^3)\,dr
+ =\pi(\tfrac{15}{4}+\tfrac34)=\tfrac{9\pi}{2}.
+\end{align*}
+Проверка объёма: $\iiint_{\Omega_{\mathrm{ц}}}1\,dV
+=\int_0^1\int_0^\pi\int_0^3 r\,dz\,d\theta\,dr
+=3\pi/2$, что равно площади полукруга $\pi/2$, умноженной на высоту $3$.
+\resulttable{cylinder}{Полуцилиндр. Точные значения $I=9\pi/2$ и $V=3\pi/2$}
+\begin{figure}[H]\centering
+\includegraphics[width=0.45\linewidth]{cylinder_domain}
+\includegraphics[width=0.46\linewidth]{cylinder_error}
+\caption{Полуцилиндр и сходимость квадратуры}\label{fig:cylinder-domain}
+\end{figure}
+В табл.~\ref{tab:cylinder} и на рис.~\ref{fig:cylinder-domain} виден второй
+порядок сходимости. Объём получен точно в пределах округления,
+так как функция $r$ линейная.
+
+\clearpage
+\subsection{Сферические координаты}
+Для верхнего полушара $x^2+y^2+z^2\leq1$, $z\geq0$ границы проще
+записать в сферических координатах (рис.~\ref{fig:hemisphere-domain}).
+Здесь $0\leq r\leq1$, $0\leq\theta\leq2\pi$, $0\leq\varphi\leq\pi/2$,
+где $\varphi$ отсчитывается от оси $z$.
+\[
+x=r\sin\varphi\cos\theta,\quad y=r\sin\varphi\sin\theta,\quad z=r\cos\varphi.
+\]
+В порядке $(r,\theta,\varphi)$ определитель равен
+\[
+J=\det\begin{pmatrix}
+\sin\varphi\cos\theta &-r\sin\varphi\sin\theta&r\cos\varphi\cos\theta\\
+\sin\varphi\sin\theta & r\sin\varphi\cos\theta&r\cos\varphi\sin\theta\\
+\cos\varphi&0&-r\sin\varphi
+\end{pmatrix}
+=-r^2\sin\varphi(\sin^2\varphi+\cos^2\varphi).
+\]
+Следовательно, $|J|=r^2\sin\varphi$. Для интеграла от $z^2$ имеем
+\begin{align*}
+I_{\mathrm{с}}&=\int_0^1\int_0^{2\pi}\int_0^{\pi/2}
+r^4\cos^2\varphi\sin\varphi\,d\varphi\,d\theta\,dr\\
+&=\int_0^1 r^4\,dr\cdot2\pi\cdot
+ \left[-\frac{\cos^3\varphi}{3}\right]_0^{\pi/2}
+ =\frac{2\pi}{15}.
+\end{align*}
+Для объёма интегрируем единицу в исходной области:
+\[
+\iiint_{\Omega_{\mathrm{с}}}1\,dV
+=\int_0^1\int_0^{2\pi}\int_0^{\pi/2}r^2\sin\varphi\,d\varphi\,d\theta\,dr
+=\tfrac13\cdot2\pi\cdot1=\tfrac{2\pi}{3}.
+\]
+Это половина объёма единичного шара.
+\resulttable{hemisphere}{Полушар. Точные значения $I=2\pi/15$ и $V=2\pi/3$}
+\begin{figure}[H]\centering
+\includegraphics[width=0.45\linewidth]{hemisphere_domain}
+\includegraphics[width=0.46\linewidth]{hemisphere_error}
+\caption{Верхний полушар и сходимость квадратуры}\label{fig:hemisphere-domain}
+\end{figure}
+При удвоении $n$ ошибка интеграла уменьшается примерно в четыре раза,
+что видно по табл.~\ref{tab:hemisphere} и рис.~\ref{fig:hemisphere-domain}.
+Интеграл от нелинейного множителя $r^2\sin\varphi$ для объёма тоже имеет
+сеточную ошибку. Она убывает примерно с тем же порядком.

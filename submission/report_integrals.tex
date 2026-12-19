@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]
+\usepackage{amsmath,amssymb,graphicx,booktabs,float}
+\usepackage[unicode,hidelinks]{hyperref}
+\graphicspath{{figures/integrals/}}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input sections/integrals_tables/#1.tex }
+\makeatother
+\newcommand{\resulttable}[2]{%
+  \begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+  \caption{#2}\label{tab:#1}
+  \begin{tabular}{r l rrr rrr}
+  \toprule
+  & & \multicolumn{3}{c}{Интеграл} & \multicolumn{3}{c}{Проверка объёма}\\
+  $n$ & Шаги сетки & $I_n$ & $\Delta_n$ & $\delta_n$ &
+  $V_n$ & $\Delta_n$ & $\delta_n$\\
+  \midrule
+  \tablerows{#1}
+  \bottomrule
+  \end{tabular}
+  \end{table}}
+\newcommand{\labfigure}[4]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=#1\linewidth]{#2}
+  \caption{#3}\label{fig:#4}
+  \end{figure}}
+\begin{document}
+\begin{center}
+  {\Large\bfseries Лабораторная работа по математическому анализу\par}
+  \vspace{0.4em}
+  {\large Вариант 3. Разделы 1, 2, 3.1 и 3.2\par}
+\end{center}
+\noindent\textbf{Цель.} Сравнить численные квадратуры с точными значениями
+двойных и тройных интегралов и выяснить, как задержка в очереди зависит от нагрузки и ресурса.
+
+\noindent\textbf{Окружение.} macOS 14.2.1, Python 3.10.13, NumPy 2.2.6,
+Matplotlib 3.10.8.\par
+\noindent Команда из папки \texttt{submission}:
+\texttt{python3 integrals\_experiments.py}.
+
+\noindent\textbf{Источник задания.}
+\href{https://github.com/xhiggs/mathan_lab_sem_3}{Методические материалы преподавателя},
+приложения А и Б, вариант 3. Пункты со звёздочкой не выполнялись.
+
+\input{sections/integrals}
+\end{document}
