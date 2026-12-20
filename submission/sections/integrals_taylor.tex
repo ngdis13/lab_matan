@@ -57,26 +57,3 @@ P_2=T_0+\nabla T\cdot\mathbf d+\tfrac12\mathbf d^\mathsf{T}H_T\mathbf d
 Прогноз меньше на $0.00096429$ с, то есть примерно на $0.964$ мс или $2.70\%$.
 Линейный прогноз $0.0325$ с отличается на $3.214$ мс.
 Квадратичный член уменьшает абсолютную ошибку примерно в $3.33$ раза.
-
-\section*{Проверка расчётов}
-Для интегралов в таблице приведены отклонения на сетке $n=64$.
-Команда запуска из каталога \texttt{submission} указана в заголовке таблицы.
-
-\begin{table}[H]\centering\small
-\caption{Проверка реализации. Запуск \texttt{python3 integrals\_experiments.py}}
-\begin{tabular}{p{0.25\linewidth} p{0.28\linewidth} p{0.36\linewidth}}
-\toprule
-Задача & Проверяемая величина & Результат проверки\\
-\midrule
-Двойные интегралы & $I_1=35$, $I_2=5$ &
-$\Delta_{I_1}\leq3.175\cdot10^{-3}$, $\Delta_{I_2}\leq1.221\cdot10^{-4}$
-для обоих методов\\
-Поворот осей & $I=28$, $V=6$ &
-$\Delta_I\approx1.709\cdot10^{-3}$, $\Delta_V=0$\\
-Полуцилиндр & $I=9\pi/2$, $V=3\pi/2$ &
-$\Delta_I\approx2.876\cdot10^{-4}$, объём совпал в пределах округления\\
-Верхний полушар & $I=2\pi/15$, $V=2\pi/3$ &
-$\Delta_I\approx5.368\cdot10^{-5}$, $\Delta_V\approx7.527\cdot10^{-5}$\\
-\bottomrule
-\end{tabular}
-\end{table}

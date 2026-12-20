@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]
+\usepackage{amsmath,amssymb,graphicx,booktabs,float}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{plainpages=false,pdfpagelabels}
+\graphicspath{{figures/integrals/}}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input sections/integrals_tables/#1.tex }
+\makeatother
+\newcommand{\resulttable}[2]{%
+  \begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+  \caption{#2}\label{tab:#1}
+  \begin{tabular}{r l rrr rrr}
+  \toprule
+  & & \multicolumn{3}{c}{Интеграл} & \multicolumn{3}{c}{Проверка объёма}\\
+  $n$ & Шаги сетки & $I_n$ & $\Delta_n$ & $\delta_n$ &
+  $V_n$ & $\Delta_n$ & $\delta_n$\\
+  \midrule
+  \tablerows{#1}
+  \bottomrule
+  \end{tabular}
+  \end{table}}
+\newcommand{\labfigure}[4]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=#1\linewidth]{#2}
+  \caption{#3}\label{fig:#4}
+  \end{figure}}
+\begin{document}
+\pagenumbering{roman}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large\bfseries Отчёт по лабораторной работе\par}
+\vspace{0.6em}
+{\large Математический анализ, 3 семестр\par}
+\vspace{1.8cm}
+{\LARGE\bfseries Численное вычисление кратных интегралов\\
+и исследование динамической системы\par}
+\vspace{1cm}
+{\large Вариант 3\par}
+\vfill
+\begin{flushright}
+Выполнили: Настя (\texttt{ngdis13}) и Кира (\texttt{Varaksina})\\
+Группа: \rule{4cm}{0.4pt}
+\end{flushright}
+\vfill
+2026
+\end{titlepage}
+\pagenumbering{arabic}
+
+\section*{Цель и порядок работы}
+Сравнить численные квадратуры с точными значениями кратных интегралов,
+исследовать задержку и устойчивость регулятора, найти распределение ресурса
+с минимальными затратами и проверить настройки при переменном трафике.
+
+Сначала вычисляем интегралы аналитически и сравниваем с расчётом на сетках.
+Затем находим равновесие, оцениваем чувствительность задержки и строим
+прогнозы Тейлора. В заключительной части анализируем регулятор,
+оптимизируем затраты и проверяем результаты численными экспериментами.
+
+\textbf{Окружение проверки.} macOS 14.2.1, Matplotlib 3.10.8.
+Интегралы проверены на Python 3.10.13 и NumPy 2.2.6,
+модель --- на Python 3.11 и NumPy 2.3.5. Команды запуска из папки
+\texttt{submission}:
+\begin{verbatim}
+python3 integrals_experiments.py
+python3 experiments.py
+\end{verbatim}
+
+\noindent\textbf{Источник задания.}
+\href{https://github.com/xhiggs/mathan_lab_sem_3}{Методические материалы преподавателя},
+приложения А и Б, вариант 3.
+
+\tableofcontents
+\clearpage
+\input{sections/integrals}
+\clearpage
+\input{sections/dynamics}
+\clearpage
+\input{sections/verification}
+
+\section*{Заключение}
+\addcontentsline{toc}{section}{Заключение}
+При удвоении числа разбиений ошибка квадратур для пяти интегралов
+уменьшается примерно в четыре раза. Для проверки замены координат
+сравнили численные объёмы с геометрическими значениями. На сетке
+$n=64$ ошибка объёма полушара составляет около $7.527\cdot10^{-5}$.
+
+В рабочей точке запас мощности равен 40 запросам/с, а задержка
+составляет 25 мс. При росте трафика на 20 запросов/с каждый следующий
+член полинома Тейлора вдвое уменьшает ошибку прогноза. У регулятора без
+задержки аналитически определён порог затухающих колебаний.
+Устойчивость самого равновесия сохраняется при любом $k>0$, однако
+слишком большой шаг Эйлера может сделать численную траекторию неустойчивой.
+
+Для модели с переменным трафиком и задержкой 60 с повторный запуск
+дал средние суточные затраты $284.887975$ на старте. Поиск не принял
+шага, поэтому зарегистрированное ранее улучшение не подтвердилось.
+\end{document}
