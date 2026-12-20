@@ -36,35 +36,45 @@
 \pagenumbering{roman}
 \begin{titlepage}
 \centering
-\vspace*{4.2cm}
-{\Large\bfseries Отчёт по лабораторной работе\par}
-\vspace{1.25em}
+\vspace*{2.8cm}
+{\large Отчёт по лабораторной работе\par}
+\smallskip
 {Математический анализ, 3-й семестр\par}
-\vspace{1.7cm}
-{\large Численное вычисление кратных интегралов.\\[0.35em]
+\vspace{1.3cm}
+{\LARGE\bfseries Численное вычисление кратных интегралов.\\[0.3em]
 Исследование и оптимизация динамической системы\par}
-\vspace{1cm}
-{\bfseries Вариант № 3\par}
-\vspace{1.8cm}
-\begin{minipage}{0.76\textwidth}
-\small
-\textbf{Команда}\\
-Вараксина Кира Петровна\\
-Кочерова Анастасия Юрьевна\\
-\textbf{Группа} К3241
+\vspace{1.35cm}
 
-\medskip
+\begin{minipage}{0.83\textwidth}
+\noindent\rule{\linewidth}{0.4pt}\par\medskip
+\begin{minipage}[t]{0.64\linewidth}
+\textbf{Выполнили}\\
+Вараксина Кира Петровна\\
+Кочерова Анастасия Юрьевна
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\textbf{Группа} К3241\\
+\textbf{Вариант} № 3
+\end{minipage}
+
+\vspace{1.05cm}
 \noindent\textbf{Цель работы.} Сравнить численные квадратуры с точными значениями
 кратных интегралов, исследовать задержку и устойчивость регулятора, найти
 распределение ресурса с минимальными затратами и проверить настройки
-при переменном трафике.\\
-\textbf{Окружение.} macOS 14.2.1, Matplotlib 3.10.8.
+при переменном трафике.
+
+\medskip
+\noindent\textbf{Окружение.} macOS 14.2.1, Matplotlib 3.10.8.
 Интегралы проверены на Python 3.10.13 и NumPy 2.2.6,
-модель --- на Python 3.11 и NumPy 2.3.5.\\
-\textbf{Запуск расчётов.} Из папки \texttt{submission}\\
+модель --- на Python 3.11 и NumPy 2.3.5.
+
+\medskip
+\noindent\textbf{Запуск расчётов из папки \texttt{submission}}\\
 \texttt{python3 integrals\_experiments.py}\\
-\texttt{python3 experiments.py}\\
-\textbf{Сборка.} \texttt{xelatex report.tex} (два запуска).
+\texttt{python3 experiments.py}
+
+\smallskip
+\noindent\textbf{Сборка отчёта.} \texttt{xelatex report.tex} (два запуска).
 \end{minipage}
 \vfill
 2026
