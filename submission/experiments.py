@@ -211,7 +211,7 @@ def main():
     # Небольшая сетка значений для линий уровня.
     u_values = np.linspace(max(0.5, best[0]-0.08),
                            min(0.95, best[0]+0.08), 9)
-    k_values = np.linspace(max(0.1, best[1]*0.5), best[1]*1.5, 9)
+    k_values = np.linspace(0.5 * np.min(path[:, 1]), 1.5 * np.max(path[:, 1]), 9)
     z = np.zeros((len(k_values), len(u_values)))
     for i, kval in enumerate(k_values):
         for j, uval in enumerate(u_values):
@@ -220,7 +220,8 @@ def main():
     plt.figure()
     contour = plt.contour(u_values, k_values, z, levels=12)
     plt.clabel(contour)
-    plt.plot(path[:, 0], path[:, 1], "o-", label="Траектория спуска")
+    label = "Траектория спуска" if len(path) > 1 else "Стартовая настройка"
+    plt.plot(path[:, 0], path[:, 1], "o-", label=label)
     plt.xlabel("Целевая загрузка u0")
     plt.ylabel("Коэффициент регулятора k, 1/с")
     plt.title("Линии уровня средних суточных затрат")
